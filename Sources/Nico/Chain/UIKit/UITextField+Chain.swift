@@ -234,13 +234,9 @@ public extension NCWrapper where Base: UITextField {
     /// - Returns: `Self`
     @discardableResult
     func leftPadding(_ padding: CGFloat) -> Self {
-        let spacer = UIView()
-        spacer.translatesAutoresizingMaskIntoConstraints = false
+        let spacer = UIView(frame: .init(x: 0, y: 0, width: padding, height: 0))
         base.leftView = spacer
         base.leftViewMode = .always
-        NSLayoutConstraint.activate([
-            spacer.widthAnchor.constraint(equalToConstant: padding),
-        ])
         return self
     }
 
@@ -249,13 +245,9 @@ public extension NCWrapper where Base: UITextField {
     /// - Returns: `Self`
     @discardableResult
     func rightPadding(_ padding: CGFloat) -> Self {
-        let spacer = UIView()
-        spacer.translatesAutoresizingMaskIntoConstraints = false
+        let spacer = UIView(frame: .init(x: 0, y: 0, width: padding, height: 0))
         base.rightView = spacer
         base.rightViewMode = .always
-        NSLayoutConstraint.activate([
-            spacer.widthAnchor.constraint(equalToConstant: padding),
-        ])
         return self
     }
 
@@ -267,14 +259,8 @@ public extension NCWrapper where Base: UITextField {
     @discardableResult
     func leftView(_ view: UIView?, containerSize: CGSize = CGSize(width: 40, height: 40)) -> Self {
         let container = UIView(frame: CGRect(origin: .zero, size: containerSize))
-        container.translatesAutoresizingMaskIntoConstraints = false
-        if let view {
-            view.translatesAutoresizingMaskIntoConstraints = false
-            container.addSubview(view)
-            NSLayoutConstraint.activate([
-                view.centerXAnchor.constraint(equalTo: container.centerXAnchor),
-                view.centerYAnchor.constraint(equalTo: container.centerYAnchor),
-            ])
+        if let v = view {
+            container.addSubview(v)
         }
         base.leftView = container
         base.leftViewMode = .always
@@ -289,14 +275,8 @@ public extension NCWrapper where Base: UITextField {
     @discardableResult
     func rightView(_ view: UIView?, containerSize: CGSize = CGSize(width: 40, height: 40)) -> Self {
         let container = UIView(frame: CGRect(origin: .zero, size: containerSize))
-        container.translatesAutoresizingMaskIntoConstraints = false
-        if let view {
-            view.translatesAutoresizingMaskIntoConstraints = false
-            container.addSubview(view)
-            NSLayoutConstraint.activate([
-                view.centerXAnchor.constraint(equalTo: container.centerXAnchor),
-                view.centerYAnchor.constraint(equalTo: container.centerYAnchor),
-            ])
+        if let v = view {
+            container.addSubview(v)
         }
         base.rightView = container
         base.rightViewMode = .always
