@@ -360,8 +360,11 @@ import WebKit
 // MARK: - WKWebView
 @objc extension WKWebView {
     /// 创建一个默认 `WKWebView` 实例
-    open class func webView() -> WKWebView {
-        return WKWebView()
+    open class func webView(_ config: WKWebViewConfiguration? = nil) -> WKWebView {
+        guard let config else {
+            return WKWebView(frame: .zero)
+        }
+        return WKWebView(frame: .zero, configuration: config)
     }
 }
 
