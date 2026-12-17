@@ -13,9 +13,6 @@ public protocol NCSetupable: AnyObject {
 
     /// 获取数据
     func fetchData()
-
-    /// 绑定数据
-    func bindData()
 }
 
 // MARK: - 默认实现
@@ -31,7 +28,4 @@ public extension NCSetupable {
 
     /// 获取数据
     func fetchData() {}
-
-    /// 绑定数据
-    func bindData() {}
 }
